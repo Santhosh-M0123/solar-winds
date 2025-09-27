@@ -1,0 +1,31 @@
+Need to Build:
+
+Workflow Template Registry to handle the multiflow document request
+
+Request Status Interfaces
+
+Required a In-memory store for data storage
+
+Create a Request Interfaces that holds metadata
+
+Create a Users & tenant Map
+
+Create Transitions and audit_logs for the request mapped with the task include current step and worflow id
+
+
+Application Flow
+
+1. User Submits the request
+2. The request will create a task task map with the workflow steps
+3. The approver can list all the pending task from the task map associated with his/her user id + tenant id
+4. He can act to the task based on the available status interfaces ( Approve / Reject ) can add comments
+5. If approve the step of the workflow will move to next if there
+6. If reject the status of the task will be updated with the status and steps
+7. Add each transition and logs with the store
+
+API to Build
+
+1. Create Request by User Previlage ( internally calls task fn to create a new task on the store )
+2. Status checking api for the user
+3. List task api for the requestor in the worflow
+4. Act on the task api to updte the status
